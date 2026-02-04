@@ -1,0 +1,231 @@
+{
+  "info": {
+    "_postman_id": "ce44cefe-e701-4444-96a8-62601cf38d75",
+    "name": "Project_2",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "20657933",
+    "_collection_link": "https://go.postman.co/collection/20657933-ce44cefe-e701-4444-96a8-62601cf38d75?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Login (Extract Token)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Extract and set token as environmental variable\",function(){",
+              "    var jsonData = pm.response.json();",
+              "pm.expect(jsonData).to.have.property('token');",
+              "pm.environment.set('token',jsonData.token);",
+              "console.log(\"response token :\", jsonData.token);",
+              "console.log(\"Response Token set in Environmental variable :\", pm.environment.get('token'));",
+              "",
+              "",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "reqres_45db95ae04a34b008bf0535480bae204",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"email\": \"eve.holt@reqres.in\",\n    \"password\": \"cityslicka\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BaseURL}}/api/login",
+          "host": [
+            "{{BaseURL}}"
+          ],
+          "path": [
+            "api",
+            "login"
+          ],
+          "query": [
+            {
+              "key": "apikey",
+              "value": "reqres_45db95ae04a34b008bf0535480bae204",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "let userId;",
+              "",
+              "pm.test(\"Extract user id from response\", function () {",
+              "    pm.response.to.have.status(201);",
+              "",
+              "    let jsonData;",
+              "    try {",
+              "        jsonData = pm.response.json();",
+              "    } catch (e) {",
+              "        pm.expect.fail(\"Response is not valid JSON: \" + e.message);",
+              "    }",
+              "",
+              "    pm.expect(jsonData).to.have.property(\"id\");",
+              "",
+              "    userId = jsonData.id;",
+              "    pm.environment.set(\"userId\", userId);",
+              "});",
+              "",
+              "console.log(\"Created user id:\", pm.environment.get(\"userId\"));",
+              "pm.expect(pm.response.code).to.be.oneOf([200,201]);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "reqres_45db95ae04a34b008bf0535480bae204",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n\n    \"name\":\"morpheus\",\n    \"job\":\"leader\"\n\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BaseURL}}/api/users",
+          "host": [
+            "{{BaseURL}}"
+          ],
+          "path": [
+            "api",
+            "users"
+          ],
+          "query": [
+            {
+              "key": "",
+              "value": "",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"User updated successfully\", function () {",
+              "   pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "    "
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "reqres_45db95ae04a34b008bf0535480bae204",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"morpheus\",\n    \"job\": \"QA\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BaseURL}}/api/users/{{userId}}",
+          "host": [
+            "{{BaseURL}}"
+          ],
+          "path": [
+            "api",
+            "users",
+            "{{userId}}"
+          ],
+          "query": [
+            {
+              "key": "",
+              "value": "",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

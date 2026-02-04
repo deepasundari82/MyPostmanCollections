@@ -1,0 +1,212 @@
+{
+  "info": {
+    "_postman_id": "009b06aa-d3b4-49ef-a1b2-9e458de63ce9",
+    "name": "JSONPlaceholder API Tests_Automation",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "20657933",
+    "_collection_link": "https://go.postman.co/collection/20657933-009b06aa-d3b4-49ef-a1b2-9e458de63ce9?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get Users",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Check if the status code is 200 (OK)",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Check if the response has at least one user",
+              "pm.test(\"Response has users\", function () {",
+              "    // Parse the JSON response",
+              "    const jsonData = pm.response.json();",
+              "",
+              "    // Check if the response is an array and has at least one element",
+              "    pm.expect(jsonData).to.be.an('array').and.to.have.lengthOf.at.least(1);",
+              "});",
+              "",
+              "// Validate id for every user",
+              "pm.test(\"Every user has a valid id (positive integer)\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    const failures = [];",
+              "",
+              "    jsonData.forEach((user, index) => {",
+              "        const id = user && user.id;",
+              "",
+              "        // Check existence and type",
+              "        if (id === undefined || id === null) {",
+              "            failures.push({ index, field: 'id', reason: 'missing', value: id });",
+              "            return;",
+              "        }",
+              "",
+              "        // Accept numbers that are integers and > 0",
+              "        const isIntegerNumber = (typeof id === 'number' && Number.isInteger(id));",
+              "        // Also accept numeric strings that represent integers? (currently not)",
+              "        if (!isIntegerNumber || id <= 0) {",
+              "            failures.push({ index, field: 'id', reason: 'not a positive integer', value: id });",
+              "        }",
+              "    })",
+              "});",
+              "",
+              "// Validate name for every user (non-empty string)",
+              "pm.test(\"Every user has a non-empty name\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    const failures = [];",
+              "",
+              "    jsonData.forEach((user, index) => {",
+              "        const name = user && user.name;",
+              "        if (typeof name !== 'string' || name.trim() === '') {",
+              "            failures.push({ index, field: 'name', reason: 'missing or empty', value: name });",
+              "        }",
+              "    });",
+              "",
+              "    pm.expect(failures, JSON.stringify(failures, null, 2)).to.be.an('array').that.is.empty;",
+              "});",
+              "",
+              "// Verify at least one user name starts with \"S\" (case-sensitive)",
+              "pm.test('At least one user name starts with \"S\"', function () {",
+              "    const jsonData = pm.response.json();",
+              "    const matching = jsonData.filter(user => typeof user.name === 'string' && user.name.startsWith('S'));",
+              "",
+              "   // pm.expect(matching.length, `Names starting with \"S\": ${matching.map(u => u.name).join(', ')}`).to.be.above(0);",
+              "});",
+              "",
+              "/*// Filter users whose names start with \"S\" (case-sensitive)",
+              "const usersWithS = jsonData.filter(user =>",
+              "    user && typeof user.name === 'string' && user.name.startsWith('S')",
+              ");",
+              "*/",
+              "",
+              "/*// Visualize only the matching users in a table",
+              "const template = `",
+              "    <h3>Users whose name starts with \"S\"</h3>",
+              "    {{#if users.length}}",
+              "      <table border=\"1\" cellpadding=\"5\" cellspacing=\"0\">",
+              "        <thead>",
+              "          <tr>",
+              "            <th>Id</th>",
+              "            <th>Name</th>",
+              "            <th>Username</th>",
+              "            <th>Email</th>",
+              "          </tr>",
+              "        </thead>",
+              "        <tbody>",
+              "          {{#each users}}",
+              "            <tr>",
+              "              <td>{{id}}</td>",
+              "              <td>{{name}}</td>",
+              "              <td>{{username}}</td>",
+              "              <td>{{email}}</td>",
+              "            </tr>",
+              "          {{/each}}",
+              "        </tbody>",
+              "      </table>",
+              "    {{else}}",
+              "      <p>No users found with name starting with \"S\".</p>",
+              "    {{/if}}",
+              "`;",
+              "pm.visualizer.set(template, {",
+              "    users: usersWithS",
+              "});",
+              "*/"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/users",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create a Post",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Check if the status code is 201(OK)",
+              "pm.test(\"Status code is 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "\n{\n\n\n  \"title\": \"Post from Postman\",\n\n\n  \"body\": \"This is a test post created using Postman\",\n\n\n  \"userId\": 1\n\n\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

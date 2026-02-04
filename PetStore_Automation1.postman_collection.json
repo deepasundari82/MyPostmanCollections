@@ -1,0 +1,149 @@
+{
+  "info": {
+    "_postman_id": "d297e71c-8ebd-4bba-8a32-33492d0315e6",
+    "name": "PetStore_Automation1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "20657933",
+    "_collection_link": "https://go.postman.co/collection/20657933-d297e71c-8ebd-4bba-8a32-33492d0315e6?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "findByStatus",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "",
+              "const json = pm.response.json(); ",
+              "const pendingCount = Array.isArray(json) ? json.filter(p => p.status === 'pending').length : 0; ",
+              "pm.test('Count pending records', () => { pm.expect(pendingCount).to.be.a('number'); }); ",
+              "pm.environment.get('pendingCount');",
+              "",
+              "",
+              "",
+              "const jsona = pm.response.json(); const availableCount = Array.isArray(jsona) ? jsona.filter(p => p.status === 'available').length : 0; pm.test('Count available records', () => { pm.expect(availableCount).to.be.a('number'); });",
+              "",
+              "",
+              "const jsons = pm.response.json(); const soldCount = Array.isArray(jsons) ? json.filter(p => p.status === 'sold').length : 0; pm.test('Count sold records', () => { pm.expect(soldCount).to.be.a('number'); });"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://petstore.swagger.io/v2/pet/findByStatus/?status={{status}}",
+          "protocol": "https",
+          "host": [
+            "petstore",
+            "swagger",
+            "io"
+          ],
+          "path": [
+            "v2",
+            "pet",
+            "findByStatus",
+            ""
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "{{status}}"
+            },
+            {
+              "key": "status",
+              "value": "pending",
+              "disabled": true
+            },
+            {
+              "key": "status",
+              "value": "sold",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "findPetByPetid",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 200) {",
+              "    pm.test('Status is 200', () => {",
+              "        pm.response.to.have.status(200);",
+              "    })};",
+              "if (pm.response.code === 404) {",
+              "   //if error code 404, check if the response body contains the error message",
+              "//pm.test('Response body contains \"Pet not found\"', () => {",
+              "   // pm.expect(pm.response.text()).to.include('Pet not found');",
+              "",
+              "   const json2 = pm.response.json();",
+              "if (json2.message) {",
+              "    pm.test(\"Message: \" + json2.message, function () {",
+              "        pm.expect(json2.message).to.be.a(\"string\");",
+              "    });",
+              "}",
+              " ",
+              " ",
+              "};",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-speakai-key",
+            "value": "{{x-speakai-key}}",
+            "description": "Pass your Speak Ai Key.\n\nIf you are subscribed to Speak Ai (paid subscription), you can access your API key in your Speak account and going to the developer page.\n\nIf you are on a Speak Ai free account, email accounts@speakai.co to access an API key.",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://petstore.swagger.io/v2/pet/{{petId}}",
+          "protocol": "https",
+          "host": [
+            "petstore",
+            "swagger",
+            "io"
+          ],
+          "path": [
+            "v2",
+            "pet",
+            "{{petId}}"
+          ],
+          "query": [
+            {
+              "key": "petid",
+              "value": "4",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
